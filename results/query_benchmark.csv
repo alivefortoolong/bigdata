@@ -1,0 +1,8 @@
+requete,resultats,avec_index_s,sans_index_s,gain_x
+flux d'une IP source sur 1 heure (src_ip+ts),7284,0.0023,159.4269,68505.9
+flux malveillants (label),294449255,63.9394,173.3791,2.7
+flux tcp vers le port 23 (proto+dst_port),54048629,10.5201,139.2853,13.2
+plage temporelle de 10 minutes (ts),1313,0.0013,122.4429,96335.9
+AGG top 10 IP sources malveillantes,,383.9173,,
+AGG distribution par detailed_label,,246.1791,,
+AGG volume (octets) par heure,,259.7579,,

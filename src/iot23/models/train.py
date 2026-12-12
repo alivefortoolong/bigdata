@@ -18,17 +18,15 @@ NUM = ["dst_port", "duration", "src_bytes", "dst_bytes", "missed_bytes",
        "src_pkts", "dst_pkts", "src_ip_bytes", "dst_ip_bytes"]
 TEST = r"(?:Malware-Capture-(?:35-1|34-1|8-1)|Honeypot-Capture-5-1)$"
 
-df = pd.read_csv("data/features.csv")
+df = pd.read_csv("data/features.csv", low_memory=False)
 df[CAT] = df[CAT].fillna("none").astype(str)
 df[NUM] = df[NUM].fillna(-1)
 y = (df.label == "malicious").astype(int)
 is_test = df.capture_id.str.contains(TEST)
-if y[is_test].nunique() == 2 and y[~is_test].nunique() == 2:
-    split = "par capture"
-    Xtr, Xte, ytr, yte = df[~is_test], df[is_test], y[~is_test], y[is_test]
-else:
-    split = "aléatoire stratifié (développement seulement)"
-    Xtr, Xte, ytr, yte = train_test_split(df, y, test_size=0.3, stratify=y, random_state=42)
+if not (y[is_test].nunique() == 2 and y[~is_test].nunique() == 2):
+    raise SystemExit("Le jeu de test par capture n'a pas les deux classes : arret (pas de decoupage aleatoire, risque de fuite).")
+split = "par capture"
+Xtr, Xte, ytr, yte = df[~is_test], df[is_test], y[~is_test], y[is_test]
 print("Découpage :", split)
 
 models = {
@@ -57,3 +55,4 @@ for name, model in models.items():
     plt.close()
     joblib.dump(pipe, f"results/{name}.joblib")
 Path("results/metrics.json").write_text(json.dumps(metrics, indent=2)) 
+

@@ -1,0 +1,57 @@
+[
+  {
+    "pli": 1,
+    "captures_test": "34-1 43-1 48-1",
+    "n_test": 68838,
+    "benin": 21841,
+    "malveillant": 46997,
+    "precision": 0.67,
+    "rappel": 0.866,
+    "f1": 0.755,
+    "secondes": 6.4
+  },
+  {
+    "pli": 2,
+    "captures_test": "1-1 49-1 8-1",
+    "n_test": 70471,
+    "benin": 22249,
+    "malveillant": 48222,
+    "precision": 0.955,
+    "rappel": 0.813,
+    "f1": 0.879,
+    "secondes": 5.8
+  },
+  {
+    "pli": 3,
+    "captures_test": "20-1 33-1 52-1 60-1 7-1",
+    "n_test": 66808,
+    "benin": 6206,
+    "malveillant": 60602,
+    "precision": 0.961,
+    "rappel": 0.998,
+    "f1": 0.979,
+    "secondes": 7.4
+  },
+  {
+    "pli": 4,
+    "captures_test": "17-1 3-1 39-1 42-1 44-1 Honeypot-Capture-4-1",
+    "n_test": 66825,
+    "benin": 6798,
+    "malveillant": 60027,
+    "precision": 0.925,
+    "rappel": 0.452,
+    "f1": 0.607,
+    "secondes": 6.8
+  },
+  {
+    "pli": 5,
+    "captures_test": "21-1 35-1 36-1 9-1 Honeypot-Capture-5-1 Somfy-01",
+    "n_test": 66771,
+    "benin": 25754,
+    "malveillant": 41017,
+    "precision": 0.587,
+    "rappel": 0.693,
+    "f1": 0.635,
+    "secondes": 7.0
+  }
+]

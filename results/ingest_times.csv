@@ -1,0 +1,12 @@
+capture,file_mb,rows,parse_s,ingest_s,ingest_rows_per_s
+CTU-Honeypot-Capture-4-1,0.1,452,0.4,1.72,263
+CTU-Honeypot-Capture-5-1,0.2,1374,0.53,1.06,1297
+Somfy-01,0.0,130,0.48,1.01,128
+CTU-IoT-Malware-Capture-1-1,141.4,1008748,21.74,95.25,10590
+CTU-IoT-Malware-Capture-20-1,0.4,3209,0.53,1.04,3078
+CTU-IoT-Malware-Capture-21-1,0.4,3286,0.48,1.06,3104
+CTU-IoT-Malware-Capture-3-1,23.3,156103,2.64,13.76,11341
+CTU-IoT-Malware-Capture-34-1,2.9,23145,0.67,2.53,9165
+CTU-IoT-Malware-Capture-42-1,0.6,4426,0.47,0.99,4490
+CTU-IoT-Malware-Capture-44-1,0.0,237,0.39,0.99,240
+CTU-IoT-Malware-Capture-8-1,1.4,10403,0.53,1.5,6956

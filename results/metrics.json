@@ -1,0 +1,16 @@
+{
+  "random_forest": {
+    "precision": 0.3086641353123921,
+    "rappel": 0.5511248073959938,
+    "f1": 0.3957074897665671,
+    "entrainement_s": 7.2396529000252485,
+    "decoupage": "par capture"
+  },
+  "xgboost": {
+    "precision": 0.3055863598558359,
+    "rappel": 0.543482280431433,
+    "f1": 0.3912069386215922,
+    "entrainement_s": 2.1610334000433795,
+    "decoupage": "par capture"
+  }
+}
