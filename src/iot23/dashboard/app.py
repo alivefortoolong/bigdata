@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="IoT-23", layout="wide")
 st.title("Analyse des communications IoT (IoT-23)")
-df = st.cache_data(pd.read_csv)("data/features.csv")
+df = st.cache_data(pd.read_csv)("data/features.csv", low_memory=False)
 
 a, b, c = st.columns(3)
 a.metric("Flux (échantillon)", f"{len(df):,}")
@@ -33,7 +33,7 @@ barres(right, "Types d'attaque", "detailed_label")
 barres(left, "Protocoles", "proto")
 barres(right, "Ports de destination", "dst_port")
 
-st.subheader("Performances des modèles")
+st.subheader("Performances sur un jeu de test fixe (captures 35-1, 34-1, 8-1, Honeypot-5-1)")
 if Path("results/metrics.json").exists():
     metrics = json.loads(Path("results/metrics.json").read_text())
     tableau = pd.DataFrame(metrics).T
@@ -46,3 +46,18 @@ if Path("results/metrics.json").exists():
 if Path("results/bench_c.csv").exists():
     st.subheader("Benchmarks MongoDB")
     st.table(pd.read_csv("results/bench_c.csv"))
+
+st.subheader("Validation croisée groupée par capture (5 plis)")
+if Path("results/cv_by_capture.json").exists():
+    cv = pd.DataFrame(json.loads(Path("results/cv_by_capture.json").read_text()))
+    st.table(cv)
+    st.write(f"F1 moyen : {cv.f1.mean():.3f} (écart-type {cv.f1.std():.3f}). "
+             "Chaque pli teste des captures jamais vues à l'entraînement.")
+
+st.subheader("Classification multi-classe (detailed_label regroupé)")
+if Path("results/multiclass_report.json").exists():
+    rep = json.loads(Path("results/multiclass_report.json").read_text())
+    st.write(f"Exactitude globale : {rep.pop('accuracy', float('nan')):.3f}")
+    st.table(pd.DataFrame(rep).T.round(3))
+    if Path("results/confusion_multiclass.png").exists():
+        st.image("results/confusion_multiclass.png")
