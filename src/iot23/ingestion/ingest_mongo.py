@@ -24,6 +24,7 @@ SECONDARY_INDEXES = [
     [("dst_ip", ASCENDING), ("ts", ASCENDING)],
     [("label", ASCENDING), ("detailed_label", ASCENDING)],
     [("ts", ASCENDING)],
+    [("capture_id", ASCENDING), ("ts_epoch", ASCENDING)],   # lecture par capture dans l'ordre du temps (Redis, features)
     [("proto", ASCENDING), ("dst_port", ASCENDING)],
 ]
 
