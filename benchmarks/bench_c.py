@@ -6,10 +6,12 @@ from pymongo import MongoClient
 
 db = MongoClient("mongodb://localhost:27017").iot23
 flows = db.flows
+CAP = "CTU-IoT-Malware-Capture-60-1"   # capture de 3,58 M de flux
+M = {"$match": {"capture_id": CAP}}
 queries = {
-    "compte par label": [{"$group": {"_id": "$label", "n": {"$sum": 1}}}],
-    "top 10 sources": [{"$group": {"_id": "$src_ip", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}, {"$limit": 10}],
-    "TCP port 23": [{"$match": {"proto": "tcp", "dst_port": 23}}, {"$count": "n"}],
+    "compte par label": [M, {"$group": {"_id": "$label", "n": {"$sum": 1}}}],
+    "top 10 sources": [M, {"$group": {"_id": "$src_ip", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}, {"$limit": 10}],
+    "TCP port 23": [{"$match": {"capture_id": CAP, "proto": "tcp", "dst_port": 23}}, {"$count": "n"}],
 }
 rows = []
 for name, q in queries.items():
