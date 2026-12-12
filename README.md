@@ -55,3 +55,47 @@ Services : MongoDB localhost:27017, Neo4j localhost:7474, Redis localhost:6379.
 ## Équipe
 
 Équipe de 3 étudiants, encadrée par C. Salmi.
+## Chaîne complète (de bout en bout)
+
+Toutes les commandes se lancent depuis la racine du dépôt (PowerShell). Prérequis : Docker Desktop, Python 3.11, `pip install -r requirements.txt`.
+
+### 1. Démarrer les bases
+
+    docker compose up -d
+
+MongoDB : `localhost:27017`, Neo4j : `localhost:7474` (utilisateur `neo4j`, mot de passe défini dans `docker-compose.yml`), Redis : `localhost:6379`.
+
+### 2. Nettoyage et ingestion MongoDB (Partie A)
+
+    python src\iot23\ingestion\run_all.py data\raw
+    python src\iot23\ingestion\run_all.py data\raw --max-mb 3000   # option : ignorer les très gros fichiers
+    python src\iot23\ingestion\run_all.py data\raw --force         # option : refaire le nettoyage
+
+Pour une seule capture :
+
+    python src\iot23\ingestion\parse_iot23.py data\raw\<capture>\bro\conn.log.labeled
+    python src\iot23\ingestion\ingest_mongo.py
+
+Résultats : `clean\<capture>.csv`, `clean\<capture>.quality.json` (lignes lues, gardées, rejetées, doublons, labels, SHA-256), `results\ingest_times.csv` et `results\quality_summary.csv`.
+
+### 3. Graphe Neo4j (Partie B)
+
+    python scripts\transfer_capture.py <capture>   # une capture
+    python scripts\transfer.py                     # toutes les captures
+
+Les hôtes sont des nœuds `Host` (contrainte d'unicité sur `ip`) et les communications des relations `COMMUNICATES_WITH`.
+
+### 4. Compteurs et Streams Redis (Partie B)
+
+    python scripts\redis_counters_fast.py <capture>          # compteurs + Stream des 10 000 premiers flux
+    python scripts\redis_counters_fast.py <capture> 50000    # taille du Stream au choix
+
+### 5. Benchmarks
+
+    python benchmarks\benchmark.py
+
+### 6. Tests automatiques
+
+    python -m pytest tests -v
+
+Les 5 tests vérifient le SHA-256, la lecture de l'en-tête Zeek, les règles de nettoyage et les compteurs du rapport qualité.
