@@ -6,4 +6,6 @@ scikit-learn
 xgboost
 matplotlib
 joblib
-streamlitpytest
+streamlit
+pytest
+
