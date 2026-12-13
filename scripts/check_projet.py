@@ -1,14 +1,13 @@
 import glob, os
-FILES = ["README.md", "HANDOFF.md", "docs/HANDOFF_A.md", "docs/mongodb.md", "docs/neo4j.md", "docs/redis.md",
- "docs/integration.md", "docker-compose.yml", "requirements.txt", "tests/test_parse.py",
+FILES = ["README.md", "docs/mongodb.md", "docker-compose.yml", "requirements.txt", "tests/test_parse.py",
  "src/iot23/ingestion/run_all.py", "src/iot23/ingestion/parse_iot23.py", "src/iot23/ingestion/ingest_mongo.py",
- "scripts/transfer.py", "scripts/redis_counters_fast.py",
+ "scripts/transfer_capture.py", "scripts/redis_counters_fast.py",
  "src/iot23/features/export_features.py", "src/iot23/models/train.py", "src/iot23/models/cv_by_capture.py",
  "src/iot23/models/train_multiclass.py", "src/iot23/dashboard/app.py",
  "benchmarks/benchmark.py", "benchmarks/bench_c.py",
  "results/ingest_times.csv", "results/quality_summary.csv", "results/query_benchmark.csv",
  "results/bench_c.csv", "results/metrics.json", "results/cv_by_capture.json", "results/multiclass_report.json",
- "rapport/rapport_iot23.tex", "rapport/rapport_iot23.pdf", "rapport/documentation_projet_iot23.pdf"]
+ "rapport/rapport_complet_iot23.pdf"]
 for f in FILES:
     print("OK      " if os.path.exists(f) else "MANQUANT", f)
 print("fichiers qualite clean/*.quality.json :", len(glob.glob("clean/*.quality.json")))

@@ -1,4 +1,4 @@
-﻿
+
 
 import sys
 CAPTURE = sys.argv[1]
@@ -20,7 +20,7 @@ driver = GraphDatabase.driver(
 
 BATCH_SIZE = 500
 
-# CrÃ©ation de la contrainte d'unicitÃ© des hÃ´tes
+# Création de la contrainte d'unicité des hôtes
 with driver.session() as session:
     session.run("""
         CREATE CONSTRAINT host_ip IF NOT EXISTS
@@ -28,7 +28,7 @@ with driver.session() as session:
         REQUIRE h.ip IS UNIQUE
     """)
 
-# AgrÃ©gation de toutes les communications disponibles
+# Agrégation de toutes les communications disponibles
 pipeline = [
     {
         "$match": { "capture_id": CAPTURE,

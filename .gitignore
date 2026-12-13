@@ -1,14 +1,19 @@
-﻿# Raw and generated data
-*.tar.gz
-*gz
-*.log
-*.labeled
-*.csv
+# Raw and generated data (never versioned)
 data/
 raw/
 out/
-# Secrets and Python junk
+*.tar.gz
+*.gz
+*.log
+*.labeled
+*.csv
+# Exception: result tables are versioned
+!results/*.csv
+# Trained models (rebuilt by src/iot23/models/train.py)
+*.joblib
+# Secrets, Python environment, temporary files
 .env
+.venv/
 __pycache__/
 *.pyc
-.venv/
+.pytest_cache/
